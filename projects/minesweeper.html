@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning to guess in Infinite Minesweeper | Jacob Boughter</title>
+<meta name="description" content="Training neural networks to estimate mine risk from a partial view of an unbounded Minesweeper board.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="sheet">
+<header class="top">
+  <a class="name" href="../index.html">Jacob Boughter, EIT</a>
+  <a href="../index.html#projects">Projects</a>
+  <a href="../Jacob_Boughter_Resume.pdf">Resume (PDF)</a>
+  <a href="https://github.com/jacob-boughter">GitHub</a>
+  <a href="https://linkedin.com/in/jacob-boughter">LinkedIn</a>
+</header>
+<main>
+<h1>Learning to guess in Infinite Minesweeper</h1>
+<p class="lead">When no safe move exists, how well can a model judge the risk from a small window of the board? I built a simulator and an exact solver, then trained models to approximate the solver.</p>
+<dl class="facts">
+  <div><dt>Setting</dt><dd>Data science course, continued independently</dd></div>
+  <div><dt>Dates</dt><dd>November 2026 to present</dd></div>
+  <div><dt>Tools</dt><dd>Python, PyTorch, LightGBM</dd></div>
+  <div><dt>Code</dt><dd><a href="https://github.com/jacob-boughter/inf_minesweeper">GitHub repository</a></dd></div>
+  <div><dt>Citation</dt><dd><a href="https://doi.org/10.5281/zenodo.25077141">10.5281/zenodo.25077141</a></dd></div>
+</dl>
+<figure class="hero"><img src="../images/minesweeper-board.png" width="1113" height="963" style="width:min(100%,760px)" alt="Minesweeper board with exact mine probabilities marked on the cells along its edge"><figcaption>A position with no safe move left. The solver gives the exact chance, in percent, that each edge cell hides a mine.</figcaption></figure>
+<section><h2>Seeing more of the board helps</h2>
+<p>I simulated 5,000 games, which gave about 2.06 million labeled cells. The best network of the original study closed 70% of the gap between a constant guess and the exact solver. Boosted trees stopped improving at a 5×5 window and closed 48%.</p>
+<figure><img src="../images/minesweeper-window.png" width="1081" height="751" style="width:min(100%,680px)" alt="Line chart: the CNN improves from 32 to 70 percent as its window grows from 3 by 3 to 9 by 9, while LightGBM levels off near 48 percent"><figcaption>Share of the gap to the exact solver that each model closes, by window size.</figcaption></figure></section>
+<section><h2>Playing its own games exposed a weakness</h2>
+<p>I measured regret: how much riskier a model’s pick is than the safest cell available. It rose about 1.7 times when models played their own games. Retraining on those games barely changed that ratio, which pointed to ordinary ranking errors.</p>
+<figure><img src="../images/minesweeper-selfplay.png" width="1384" height="659" style="width:min(100%,820px)" alt="Points per game above random guessing: logistic regression 12.6, LightGBM 14.4, CNN 17.2, exact solver 18.9"><figcaption>Average score above random guessing over 1,000 games, with 95% intervals.</figcaption></figure></section>
+<section><h2>Better training targets cut regret in half</h2>
+<p>I then trained the network on the solver’s exact probabilities instead of whether each cell turned out to be a mine. Regret fell by about half, both on test data and in the model’s own games, across eight training runs per method. The change in game score was too small to separate from noise.</p></section>
+</main>
+<footer class="block">
+  <div><span>Designed by</span>Jacob Boughter, EIT</div>
+  <div><span>Email</span><a href="mailto:jboughter14@gmail.com">jboughter14@gmail.com</a></div>
+  <div><span>School</span>University of Delaware</div>
+  <div><span>Sheet</span>5 of 5</div>
+</footer>
+</div>
+<script src="../site.js"></script>
+</body>
+</html>
