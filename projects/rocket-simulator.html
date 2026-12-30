@@ -24,10 +24,12 @@
   <div><dt>Tools</dt><dd>MATLAB</dd></div>
 </dl>
 <figure class="slot hero"><img src="../images/rocket-plots.png" alt="Simulation output over the flight"><figcaption>Simulation output over the flight</figcaption></figure>
+<figure class="slot hero"><img src="../images/rocket-accel.png" alt="Acceleration throughout nominal launch case (sea-level)"><figcaption>Acceleration throughout nominal launch case (sea-level)</figcaption></figure>
 <section><h2>The model</h2><ul>
 <li>Air properties come from the US Standard Atmosphere 1976.</li>
 <li>Gravity weakens with altitude.</li>
 <li>Mass drops as propellant burns and stages separate.</li>
+<li>Drag modeled with a piecewise Mach-dependent curve, this is only an approximation.</li>
 </ul></section>
 <section><h2>What took the most care</h2><p>Two parts needed debugging: tracking mass correctly through each stage, and stopping the run at the peak of the flight.</p></section>
 </main>
