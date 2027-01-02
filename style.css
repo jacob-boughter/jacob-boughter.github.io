@@ -86,3 +86,11 @@ figure img{border:1px solid var(--rule)}
   .block div,.block div:first-child{padding:12px 20px;border-left:0;border-bottom:1px solid var(--rule)}
 }
 @media print{body{background:none;padding:0}}
+
+/* Home page introduction with portrait */
+.intro{display:grid;grid-template-columns:1fr 220px;gap:40px;align-items:start}
+.portrait{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border:var(--line)}
+@media(max-width:720px){
+  .intro{grid-template-columns:1fr;gap:28px}
+  .portrait{width:160px;order:-1}
+}
